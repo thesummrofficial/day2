@@ -1,0 +1,79 @@
+Slip7: Write a PHP script to read “Movie.xml” file and print all MovieTitle and ActorName of file using DOMDocument Parser. “Movie.xml” file should contain following information with at least 5 records with values. MovieInfoMovieNo, MovieTitle, ActorName ,ReleaseYear
+//Movie.xml
+<MovieInfo>
+
+<Movie>
+<MovieNo>1</MovieNo>
+<MovieTitle>Inception</MovieTitle>
+<ActorName>Leonardo DiCaprio</ActorName>
+<ReleaseYear>2010</ReleaseYear>
+</Movie>
+
+<Movie>
+<MovieNo>2</MovieNo>
+<MovieTitle>3 Idiots</MovieTitle>
+<ActorName>Aamir Khan</ActorName>
+<ReleaseYear>2009</ReleaseYear>
+</Movie>
+
+<Movie>
+<MovieNo>3</MovieNo>
+<MovieTitle>Bahubali</MovieTitle>
+<ActorName>Prabhas</ActorName>
+<ReleaseYear>2015</ReleaseYear>
+</Movie>
+
+<Movie>
+<MovieNo>4</MovieNo>
+<MovieTitle>Dangal</MovieTitle>
+<ActorName>Aamir Khan</ActorName>
+<ReleaseYear>2016</ReleaseYear>
+</Movie>
+
+<Movie>
+<MovieNo>5</MovieNo>
+<MovieTitle>RRR</MovieTitle>
+<ActorName>Ram Charan</ActorName>
+<ReleaseYear>2022</ReleaseYear>
+</Movie>
+
+</MovieInfo>
+
+//Slip7.php
+<?php
+$dom = new DOMDocument();
+$dom->load("Movie.xml");
+
+$movies = $dom->getElementsByTagName("Movie");
+
+foreach ($movies as $m)
+{
+$title = $m->getElementsByTagName("MovieTitle")->item(0)->nodeValue;
+$actor = $m->getElementsByTagName("ActorName")->item(0)->nodeValue;
+
+echo "Movie: ".$title." - Actor: ".$actor."<br>";
+}
+?>
+
+
+//Download the Market basket dataset. Write a python program to read the dataset and display its
+information. Preprocess the data (drop null values etc.) Convert the categorical values into numeric format. Apply the apriori algorithm on the above dataset to generate the frequent itemsets and association rules
+
+
+import pandas as pd
+from mlxtend.frequent_patterns import apriori,association_rules df=pd.read_csv('CSV/Market_Basket_Optimisation.csv') df=df.sample(50)
+df
+
+transactions=[]
+for i in range(0,len(df)): transactions.append([str(df.values[i,j])for j in
+range(0,len(df.columns))if(str(df.values[i,j])!='nan')]) transactions
+df.dropna(inplace=True,axis=0)
+from mlxtend.preprocessing import TransactionEncoder te=TransactionEncoder() te_array=te.fit_transform(transactions)
+te_array = te_array.astype('int') df1=pd.DataFrame(te_array,columns=te.columns_) df1
+
+freq_items=apriori(df1,min_support=0.005,use_colnames=True) freq_items
+
+rules=association_rules(freq_items,metric='support',min_threshold=0.005
+)
+rules=rules.sort_values(['support','confidence']) rules.tail()
+

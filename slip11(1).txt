@@ -1,0 +1,78 @@
+Slip11: Write a Javascript program to accept name of student, change font color to red, font size to 18 if student name is present otherwise on clicking on empty text box display image which changes its size (Use onblur, onload, onmousehover, onmouseclick, onmouseup)
+//Slip11.html
+<html>
+<body onload="loadMsg()">
+
+<h3>Enter Student Name:</h3>
+<input type="text" id="name" 
+       onblur="checkName()" 
+       onmouseover="hoverImg()" 
+       onclick="clickImg()" 
+       onmouseup="upImg()">
+
+<br><br>
+
+<img id="img" src="Location of image" width="100" height="100" style="display:none;">
+// style="display:none;"-> Image will be visible from the beginning
+<script>
+
+// onload
+function loadMsg()
+{
+    alert("Page Loaded");
+}
+
+// onblur
+function checkName()
+{
+    var n = document.getElementById("name").value;
+
+    if (n != "")
+    {
+        document.getElementById("name").style.color = "red";
+        document.getElementById("name").style.fontSize = "18px";
+    }
+    else
+    {
+        document.getElementById("img").style.display = "block";
+    }
+}
+
+// onmouseover
+function hoverImg()
+{
+    document.getElementById("img").style.width = "120px";
+}
+
+// onclick
+function clickImg()
+{
+    document.getElementById("img").style.width = "150px";
+}
+
+// onmouseup
+function upImg()
+{
+    document.getElementById("img").style.width = "100px";
+}
+
+</script>
+
+</body>
+</html>
+
+
+//Create the following dataset in python & Convert the categorical values into numeric format.Apply the apriori algorithm on the above dataset to generate the frequent itemsets and associationrules. Repeat the process with different min_sup values.
+
+import numpy as np import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+
+transactions = [['eggs','milk','bread'],['eggs','apple'],['milk','bread'],['apple', 'milk'],['milk','apple','bread']]
+
+from mlxtend.preprocessing import TransactionEncoder te=TransactionEncoder() te_array=te.fit(transactions).transform(transactions) df=pd.DataFrame(te_array, columns=te.columns_)
+df = df.astype(int) df
+
+freq_items = apriori(df, min_support = 0.5, use_colnames = True) print(freq_items)
+rules = association_rules(freq_items, metric ='support', min_threshold=0.05)
+rules = rules.sort_values(['support', 'confidence'], ascending
+=[False,False]) rules

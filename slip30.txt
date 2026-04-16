@@ -1,0 +1,57 @@
+Slip30: Create a XML file which gives details of books available in “Bookstore” from following categories.
+//Slip30.xml
+<Bookstore>
+
+    <category name="Technical">
+        <book>
+            <title>Java</title>
+            <author>James Gosling</author>
+            <price>500</price>
+        </book>
+        <book>
+            <title>Python</title>
+            <author>Guido van Rossum</author>
+            <price>400</price>
+        </book>
+    </category>
+
+    <category name="Fiction">
+        <book>
+            <title>Harry Potter</title>
+            <author>J.K. Rowling</author>
+            <price>350</price>
+        </book>
+        <book>
+            <title>Alchemist</title>
+            <author>Paulo Coelho</author>
+            <price>300</price>
+        </book>
+    </category>
+
+    <category name="Science">
+        <book>
+            <title>Brief History of Time</title>
+            <author>Stephen Hawking</author>
+            <price>450</price>
+        </book>
+    </category>
+
+</Bookstore>
+
+
+//Create the dataset . transactions = [['eggs', 'milk','bread'], ['eggs', 'apple'], ['milk', 'bread'], ['apple', 'milk'], ['milk', 'apple', 'bread']] . Convert the categorical values into numeric format.Apply the apriori algorithm on the above dataset to generate the frequent itemsets and association rules.
+
+
+import numpy as np import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+
+transactions = [['eggs','milk','bread'],['eggs','apple'],['milk','bread'],['apple', 'milk'],['milk','apple','bread']]
+from mlxtend.preprocessing import TransactionEncoder te=TransactionEncoder() te_array=te.fit(transactions).transform(transactions) df=pd.DataFrame(te_array, columns=te.columns_)
+df = df.astype(int) df
+freq_items = apriori(df, min_support = 0.5, use_colnames = True) print(freq_items)
+
+rules = association_rules(freq_items, metric ='support', min_threshold=0.05)
+rules = rules.sort_values(['support', 'confidence'], ascending
+=[False,False])
+ 
+rules

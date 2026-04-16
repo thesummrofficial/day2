@@ -1,0 +1,70 @@
+Slip3: Write a PHP script to accept username and password. If in the first three chances, username and password entered is correct then display second form with “Welcome message” otherwise display error message. [Use Session]
+Login.html
+<html>
+<body>
+<form action="Slip3.php" method="post">
+Username: <input type="text" name="uname"><br><br>
+Password: <input type="password" name="password"><br><br>
+<input type="submit" value="Login">
+</form>
+</body>
+</html>
+
+//Slip3.php
+<?php
+session_start();
+
+// Initialize attempts
+if (!isset($_SESSION['attempt']))
+$_SESSION['attempt'] = 1;
+
+$u = $_POST['uname'];
+$p = $_POST['password'];
+
+if ($_SESSION['attempt'] <= 3)
+{
+if ($u == "admin" && $p == "123")
+{
+echo "<h2>Welcome Message</h2>";
+
+// Second form
+echo "<form>
+<h3>Second Form</h3>
+<input type='text' placeholder='Enter something'>
+<input type='submit' value='Submit'>
+</form>";
+}
+else
+{
+echo "<h3>Error Message: Invalid Username or Password</h3>";
+$_SESSION['attempt']++;
+}
+}
+else
+{
+echo "<h3>Error Message: Maximum 3 attempts reached</h3>";
+}
+?>
+
+
+//Create „User‟ Data set having 5 columns namely: User ID, Gender, Age, Estimated Salary and Purchased. Build a logistic regression model that can predict whether on the given parameter a person will buy a car or not.
+from sklearn.model_selection import train_test_split from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report import pandas as pd
+df = pd.read_csv('./csv/User_Data.csv')
+
+# Perform one-hot encoding on the 'Gender' column
+df = pd.get_dummies(df, columns=['Gender'], drop_first=True)
+
+X = df[['Gender_Male', 'Age', 'EstimatedSalary']] y = df['Purchased']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=15)
+model = LogisticRegression(max_iter=1000) model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test) df
+ 
+def predict_purchase(gender, age, salary, model): gender_num = 1 if gender.lower() == 'male' else 0 input_data = pd.DataFrame([[gender_num, age, salary]],
+columns=['Gender_Male', 'Age', 'EstimatedSalary']) prediction = model.predict(input_data)
+return "Will Purchase a car" if prediction[0] == 1 else "Will Not Purchase a car"
+gender = "Male" age = 42
+salary = 149000
+result = predict_purchase(gender, age, salary, model) print(result)
+
